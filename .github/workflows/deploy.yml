@@ -97,6 +97,9 @@ jobs:
       - name: Verify Assay documentation examples against the public release
         run: node scripts/verify-assay-examples.mjs
 
+      - name: Verify Retention documentation examples against the public release
+        run: node scripts/verify-retention-examples.mjs
+
       - name: Build selected Cloudflare environment
         env:
           TARGET: ${{ inputs.target }}
@@ -139,6 +142,9 @@ jobs:
           test "$landing" = "200 1 $URL/docs/assay"
           curl --fail --silent --show-error "$URL/docs/assay" >/dev/null
           curl --fail --silent --show-error "$URL/docs/throughline" >/dev/null
+          curl --fail --silent --show-error "$URL/docs/retention" >/dev/null
+          curl --fail --silent --show-error "$URL/docs/retention/getting-started" >/dev/null
+          curl --fail --silent --show-error "$URL/llms.mdx/docs/retention" >/dev/null
           curl --fail --silent --show-error "$URL/docs/assay.md" --location >/dev/null
           curl --fail --silent --show-error "$URL/llms.mdx/docs/throughline" >/dev/null
           missing="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$URL/docs/nonexistent-smoke-test")"

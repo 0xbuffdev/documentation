@@ -1,0 +1,39 @@
+---
+title: "Introduction"
+description: "Retention calculates review dates, support recommendations and advisory readiness from learning observations."
+---
+
+Retention is a review-scheduling engine for learning applications. It uses a review policy and a history of learning observations to calculate when concepts are due, when learners need support and which reviews to prioritize.
+
+Use Retention in flashcard apps, programming exercises or other learning tools. It runs offline with no runtime dependencies. The application supplies the history, policy and clock.
+
+## How it works
+
+```mermaid
+flowchart LR
+  H[History, policy, clock] --> R[Reconcile]
+  R --> S[Practice schedule]
+  R --> C[Optional readiness]
+  S --> P[Review result]
+  C --> P
+  P --> D[Due queue]
+```
+
+Retention validates observations, resolves corrections and deletion controls, and replays surviving events. It calculates the practice schedule and, when an eligibility policy is present, a separate candidate readiness projection. Due ranking uses the current projection to order reviews.
+
+## Capabilities
+
+- Set review intervals, retry dates and maintenance periods.
+- Recommend delayed retrieval, transfer practice or support.
+- Use elapsed days or caller-supplied local-calendar rules.
+- Reconstruct schedules after corrected or revoked evidence and deletion controls.
+- Rank due concepts by overdue time, support, relations and stage.
+- Evaluate advisory readiness using independently admitted credited evidence.
+
+The application authenticates evidence, stores learning records, delivers recommendations and makes official academic decisions. Retention cannot award credit or certify mastery.
+
+## Get started
+
+Follow [Getting started](/docs/retention/getting-started) to schedule your first review.
+
+[Source](https://github.com/0xbuffdev/retention) · [Changelog](https://github.com/0xbuffdev/retention/blob/v0.0.2/CHANGELOG.md) · [License](https://github.com/0xbuffdev/retention/blob/main/LICENSE)

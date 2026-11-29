@@ -39,6 +39,6 @@ test("Retention links resolve and installation uses the public package", () => {
 test("Retention has its own product root and published release reference", async () => {
   const root = JSON.parse(await readFile("content/docs/meta.json", "utf8"));
   assert.ok(root.pages.includes("retention"));
-  assert.match(sources.get("index"), /github\.com\/0xbuffdev\/retention\/blob\/v0\.0\.2\/CHANGELOG\.md/);
+  assert.ok(sources.get("index").includes("[Changelog](https://0xbuff.com/changelog/retention)"));
   assert.doesNotMatch(sources.get("getting-started"), /npx skills add/);
 });

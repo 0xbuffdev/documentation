@@ -40,5 +40,13 @@ test("Retention has its own product root and published release reference", async
   const root = JSON.parse(await readFile("content/docs/meta.json", "utf8"));
   assert.ok(root.pages.includes("retention"));
   assert.ok(sources.get("index").includes("[Changelog](https://0xbuff.com/changelog/retention)"));
-  assert.doesNotMatch(sources.get("getting-started"), /npx skills add/);
+});
+
+test("Retention skill installation follows the product documentation conventions", () => {
+  const intro = sources.get("index");
+  const start = sources.get("getting-started");
+  assert.ok(intro.includes("[Agent skill](/docs/retention/getting-started#agent-skill)"));
+  assert.doesNotMatch(intro, /npx skills add/);
+  assert.match(start, /## Installation[\s\S]*?## Agent skill\n\n[\s\S]*?\x60{3}sh\nnpx skills add 0xbuffdev\/skills --skill retention\n\x60{3}\n\n## Quick start/);
+  assert.equal([...start.matchAll(/npx skills add/g)].length, 1);
 });

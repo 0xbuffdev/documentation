@@ -3,9 +3,9 @@ title: "Introduction"
 description: "Retention calculates review dates, support recommendations and advisory readiness from learning observations."
 ---
 
-Retention is a review-scheduling engine for learning applications. It uses a review policy and a history of learning observations to calculate when concepts are due, when learners need support and which reviews to prioritize.
+Retention is a review-scheduling engine for learning applications. Use it to decide when a flashcard or programming concept is due for another review, when a learner needs support and which due concepts to review first.
 
-Use Retention in flashcard apps, programming exercises or other learning tools. It runs offline with no runtime dependencies. The application supplies the history, policy and clock.
+Your application supplies a review policy, a history of learning observations and the current time. Retention runs offline with no runtime dependencies.
 
 ## How it works
 
@@ -19,7 +19,7 @@ flowchart LR
   P --> D[Due queue]
 ```
 
-Retention validates observations, resolves corrections and deletion controls, and replays surviving events. It calculates the practice schedule and, when an eligibility policy is present, a separate candidate readiness projection. Due ranking uses the current projection to order reviews.
+Retention validates the history, applies corrections and deletion controls, and processes the remaining observations in order. It calculates a practice schedule. If you supply an eligibility policy, it also calculates a separate candidate readiness projection: an advisory indication of whether credited evidence satisfies your policy. The due queue ranks reviews using the current projection.
 
 ## Capabilities
 

@@ -3,6 +3,8 @@ title: "Getting started"
 description: "Install Retention and calculate your first due review."
 ---
 
+Install Retention and calculate when a concept is due for another review. This example uses practice observations and an explicit clock, so it needs no database or external service.
+
 ## Installation
 
 Retention requires Node.js 24 or later and ECMAScript modules (ESM). TypeScript declarations are included. Browser applications can use the ESM entry in an ES2022-compatible environment with a bundler or import map.
@@ -23,7 +25,7 @@ Pin a tested package version for deployments.
 
 ## Quick start
 
-Save this example as `review.mjs`. It describes a successful retrieval at Unix time zero, then evaluates the schedule one day later. The intervals are example policy values; choose your own for your application.
+Save this example as `review.mjs`. It records a successful retrieval at Unix time zero (midnight UTC on January 1, 1970), then evaluates the schedule one day later. The intervals are illustrative policy values; choose the intervals that suit your application.
 
 ```js
 // retention-docs: runnable
@@ -77,7 +79,7 @@ Expected output:
 binary-search 86400000 ordinary
 ```
 
-The first pass schedules the concept using the first interval, one elapsed day. At that instant it enters the due queue. Both operations use the supplied clock. No database or eligibility policy is needed.
+The first pass schedules the next review one elapsed day later, at 86,400,000 milliseconds. At that instant, the concept enters the due queue with an ordinary recommendation. Both operations use the supplied clock; no eligibility policy is needed.
 
 ## Next steps
 

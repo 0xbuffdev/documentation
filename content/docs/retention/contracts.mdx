@@ -5,7 +5,7 @@ description: "Understand result variants, diagnostic codes, schema versions and 
 
 ## Results
 
-Each synchronous public operation returns a discriminated result. Check ok before accessing the value.
+Each public operation is synchronous and returns a discriminated result. Check ok before accessing the value.
 
 ```ts
 type Result<T> =

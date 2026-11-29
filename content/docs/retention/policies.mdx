@@ -24,9 +24,14 @@ const result = validatePolicy({
 });
 ```
 
-All scheduling fields are required. Use schema version `1` and algorithm version `"1"`. Interval order is preserved. Intervals, retry and maintenance are integers from 1 to 3650 days; there must be 1 to 64 intervals. Support activates at the authored miss threshold (1 to 1000). The optional `priority` object accepts all four integer weights `overdue`, `support`, `relation`, and `stage` (0 to 1000). Omitting priority sets all ranking weights to zero. See [due ranking](/docs/retention/priority). Policy identifiers and version identifiers are bounded ASCII identifiers. The `longProbeAction` must be `restart`, `support` or `keep`; see [practice scheduling](/docs/retention/scheduling).
+All scheduling fields are required. Use schema version `1` and algorithm version `"1"`. Policy and version identifiers are bounded ASCII identifiers.
 
-For `local_calendar_days`, include `scheduling.calendarProfile` with `zoneId`, `rulesVersion`, `coverageStartMs`, `coverageEndMs`, `initialOffsetMinutes` and `transitions`. Each transition has `atMs` and `offsetMinutes`. Supply no more than 4,096 transitions. Coverage ends exclusively. Offsets are integer minutes in ±1440; transitions are strictly ordered and inside coverage. The caller supplies the rules; no system timezone data is consulted. The entire possible target window must be covered, including the shifted target when resolving a gap. Folds choose the earliest valid instant.
+- Supply 1 to 64 intervals, in the order you want them applied. Interval, retry and maintenance durations are integers from 1 to 3650 days.
+- Set the miss threshold (1 to 1000) at which support activates.
+- Set `longProbeAction` to `restart`, `support` or `keep`; see [practice scheduling](/docs/retention/scheduling).
+- Optionally supply `priority` with all four integer weights: `overdue`, `support`, `relation`, and `stage` (0 to 1000). If omitted, all ranking weights are zero. See [due ranking](/docs/retention/priority).
+
+For `local_calendar_days`, include `scheduling.calendarProfile` with `zoneId`, `rulesVersion`, `coverageStartMs`, `coverageEndMs`, `initialOffsetMinutes` and `transitions`. Each transition has `atMs` and `offsetMinutes`. Supply no more than 4,096 transitions. Coverage ends exclusively. Offsets are integer minutes in ±1440; transitions are strictly ordered and inside coverage. The caller supplies the rules; no system timezone data is consulted. The profile must cover the entire possible target window, including the shifted target when resolving a gap (a local time skipped by an offset change). For a fold (a repeated local time), Retention chooses the earliest valid instant.
 
 Elapsed arithmetic uses exactly 86,400,000 milliseconds per day. Local arithmetic adds civil days to a local wall-time scalar before resolving the offset. Internal time helpers are not public APIs. Public replay enforces policy identity when advancing.
 
@@ -56,6 +61,8 @@ Qualification considers only surviving credited observations from reconciliation
 
 The validator accepts the closed current schema, dense ordinary arrays and own enumerable data properties. Do not pass getters or proxies.
 
-The validator checks array lengths before reading entries and stops its enumerable-key inspection at the first unexpected property. It still needs full own-key reflection to reject nonenumerable and symbol properties. JavaScript engines may materialize key lists even during early-exit enumeration; no portable bounded own-key iterator exists. The schema limits bound value traversal and accepted data, not the engine's inspection cost for arbitrary already-materialized malformed objects. Hosts accepting untrusted serialized data must enforce input-size and shape budgets before materializing it. Retention's validation and limits still apply to the resulting data; this admission boundary does not relax the closed schema.
+The validator checks array lengths before reading entries and stops its enumerable-key inspection at the first unexpected property. It must still inspect all own keys to reject nonenumerable and symbol properties. JavaScript engines may allocate key lists even when enumeration stops early; there is no portable bounded own-key iterator.
 
-Canonical identity compares complete normalized content, preserving array order and sorting object keys, rather than trusting a version label. Identity is not authentication.
+Schema limits bound value traversal and accepted data, but cannot bound the engine's inspection cost for arbitrary malformed objects already in memory. If your application accepts untrusted serialized data, enforce input-size and shape budgets before materializing it. Retention still validates the resulting data against its closed schema.
+
+Canonical identity uses the complete normalized content, preserving array order and sorting object keys. A version label alone cannot establish that two policies match. Identity does not authenticate a policy.

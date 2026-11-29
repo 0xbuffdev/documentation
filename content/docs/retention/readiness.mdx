@@ -3,13 +3,13 @@ title: "Candidate readiness"
 description: "Evaluate advisory readiness from independently admitted credited retrievals."
 ---
 
-Candidate readiness uses the optional eligibility policy. A practice pass contributes to the practice schedule, even when it has freshness and hint metadata, but never counts toward eligibility. The host admits credited retrievals independently of Retention.
+Candidate readiness uses the optional eligibility policy. A practice pass affects the practice schedule. It never counts toward eligibility, even if it includes freshness and hint metadata. The host admits credited retrievals independently of Retention.
 
 ## Qualification
 
 A surviving credited pass qualifies if its eligibility policy version matches, its freshness meets the policy, and its hints and ladder meet the thresholds. A matching-version failure uses onFailure. A version mismatch or a nonqualifying pass uses onNonqualifying. Either action can reset the streak or ignore the observation.
 
-A reset clears the qualifying success count, distinct session set and first and last qualifying times. The qualifying span measures the time between the first and last qualifying successes. Waiting alone cannot increase that span.
+A reset clears the qualifying success count, the set of distinct sessions and the timestamps of the first and last qualifying successes. The qualifying span measures the time between the first and last qualifying successes. Waiting alone cannot increase that span.
 
 | Readiness | Meaning |
 | --- | --- |

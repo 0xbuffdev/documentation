@@ -15,12 +15,11 @@ Import from `@0xbuff/retention`. The root exports seven synchronous operations a
 | `scheduleDue(policy, scopeId, review, nowMs, relations?, limit?)`  | Ranked due recommendations                           |
 | `explainReview(review)`                                            | Structured practice, candidate and lifecycle reasons |
 
-Inputs are inert JSON data. Every operation returns `Result<T>`: either `{ ok: true, value }` or `{ ok: false, errors }`. Treat errors as stable codes and safe field names, not user-facing prose. No operation accepts an implicit clock, and no success authenticates evidence.
+Inputs are inert JSON data. Every operation returns `Result<T>`: either `{ ok: true, value }` or `{ ok: false, errors }`. Treat errors as stable codes and safe field names, not user-facing prose. Operations that need the current time require an explicit clock. A successful result does not authenticate evidence.
 
 ## Guides
 
 See [policies](/docs/retention/policies), [events](/docs/retention/events), [replay](/docs/retention/replay) and [due ranking](/docs/retention/priority) for the input shapes, failure semantics and bounds.
-
 
 ## Public types
 

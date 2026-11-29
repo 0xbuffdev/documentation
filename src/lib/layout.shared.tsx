@@ -2,17 +2,19 @@ import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { XMark } from "~/components/brand-icons/x-mark";
 import { YoutubeMark } from "~/components/brand-icons/youtube-mark";
 import { BrandWordmark } from "~/components/brand-wordmark";
-import { ROUTES, SITE } from "./site";
+import { DEFAULT_DOCS_PATH, docsProductNavigation } from "./docs-navigation";
+import { SITE } from "./site";
 
-export function baseOptions(): BaseLayoutProps {
+export function baseOptions(pageUrl = DEFAULT_DOCS_PATH): BaseLayoutProps {
+	const product = docsProductNavigation(pageUrl);
 	return {
 		nav: {
-			url: ROUTES.docsDefault,
+			url: product.url,
 			title: (
 				<span className="font-display font-bold tracking-tight">
 					<BrandWordmark />{" "}
 					<span className="text-muted-foreground font-normal">/</span>{" "}
-					<span className="font-normal">docs</span>
+					<span className="font-normal">{product.label}</span>
 				</span>
 			),
 		},

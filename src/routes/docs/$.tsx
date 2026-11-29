@@ -126,7 +126,7 @@ export default function Page({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<DocsLayout
-			{...baseOptions()}
+			{...baseOptions(loaderData.url)}
 			tree={pageTree}
 			tabs={{
 				transform: (option) => ({

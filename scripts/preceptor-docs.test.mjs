@@ -35,3 +35,12 @@ test("Preceptor links resolve and installation uses the public package", () => {
   for (const command of ["npm install", "pnpm add", "yarn add"]) assert.ok(start.includes(command + " @0xbuff/preceptor\n"));
   assert.doesNotMatch(sources.get("index"), /npm install/);
 });
+
+test("Preceptor skill installation and changelog follow the product documentation conventions", () => {
+  const intro = sources.get("index");
+  const start = sources.get("getting-started");
+  assert.ok(intro.includes("[Changelog](https://0xbuff.com/changelog/preceptor)"));
+  assert.ok(intro.includes("[Agent skill](/docs/preceptor/getting-started#agent-skill)"));
+  assert.doesNotMatch(intro, /npx skills add/);
+  assert.match(start, /## Installation[\s\S]*?## Agent skill\n\n[\s\S]*?\x60{3}sh\nnpx skills add 0xbuffdev\/skills --skill preceptor\n\x60{3}\n\n## Quick start/);
+});

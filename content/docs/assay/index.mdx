@@ -3,7 +3,7 @@ title: "Introduction"
 description: "Assay compares technical evidence against explicit, versioned criteria and returns reproducible findings. Use it to check results in assessment systems, engineering exercises and other tools."
 ---
 
-Assay compares technical evidence against explicit, versioned criteria and returns reproducible findings. Use it to check results in assessment systems, engineering exercises and other tools.
+Assay is an evaluation engine that checks technical evidence against versioned criteria. Use it to compare the output of a programming exercise with an expected result, check measurements against a tolerance, or evaluate structured data in an assessment system.
 
 Assay runs offline and has no runtime dependencies.
 
@@ -16,7 +16,7 @@ flowchart LR
   E --> R[Technical result]
 ```
 
-An assessment definition specifies the expected results and how required checks are combined. Evidence contains the observed values. Assay validates the records, compares the values and returns a finding for each criterion and an overall technical outcome.
+An assessment definition specifies what to check, the expected results and how required checks combine. Your application captures the observed values in an evidence bundle. Assay validates both records, compares the values and returns a finding for each criterion along with an overall technical outcome.
 
 ## Capabilities
 

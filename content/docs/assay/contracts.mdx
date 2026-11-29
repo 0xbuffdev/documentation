@@ -17,7 +17,7 @@ All versioned public records use schema version 4. Record fields are closed: unk
 | criteria | Criterion array | Yes |
 | composition | CriterionComposition | Yes |
 
-A draft omits revisionDigest. Criterion IDs are unique. Revision must identify a stable revision, not latest.
+A draft omits revisionDigest. Criterion IDs are unique. Use a stable revision identifier. The value latest is invalid.
 
 ### Criterion
 
@@ -97,7 +97,7 @@ Report fields: schemaVersion, definition, optional artifactDigest, provenance, o
 
 No evidence references or private warnings are included. See [projection](/docs/assay/integrity#public-projection).
 
-The [contract source](https://github.com/0xbuffdev/assay/tree/v0.0.1/src/contracts) defines the complete field unions and types.
+The [contract source](https://github.com/0xbuffdev/assay/tree/v0.0.2/src/contracts) defines the complete field unions and types.
 
 ## Outcomes and errors
 
@@ -164,8 +164,6 @@ Diagnostics contain a safe schema path and a closed code, without submitted valu
 
 Collection errors use OBSERVATION_PORT_ERROR or OBSERVATION_CANCELLED. Projection failures return PUBLIC_PROJECTION_REJECTED without diagnostic details.
 
-
-
 ## Resource limits
 
 The exported `CONTRACT_LIMITS` object defines these bounds. Limits apply to the complete validated record, including nested values.
@@ -203,7 +201,7 @@ The bounded snapshot rejects unknown keys, functions, accessors, unsupported pro
 
 The decoder does not replace transport limits. Cap bytes before buffering and reject adversarial live Proxy objects. See [security and trust](/docs/assay/integrity#host-responsibilities).
 
-The [release constants](https://github.com/0xbuffdev/assay/blob/v0.0.1/src/contracts/common.ts) are the source for this table.
+The [release constants](https://github.com/0xbuffdev/assay/blob/v0.0.2/src/contracts/common.ts) are the source for this table.
 
 ## Troubleshooting
 

@@ -39,6 +39,9 @@ jobs:
       - name: Verify Assay documentation examples against the public release
         run: node scripts/verify-assay-examples.mjs
 
+      - name: Verify Preceptor documentation examples against the public release
+        run: node scripts/verify-preceptor-examples.mjs
+
       - name: Build
         run: pnpm build
 

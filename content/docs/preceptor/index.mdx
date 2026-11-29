@@ -1,0 +1,38 @@
+---
+title: "Introduction"
+description: "Preceptor selects teaching strategies and coordinates optional model assistance for tutors and learning applications."
+---
+
+Preceptor is an instructional engine for tutors and learning applications. It chooses teaching strategies, controls access to lesson material and learner context, and coordinates optional model assistance.
+
+The planner runs offline without a language model. Preceptor has no runtime dependencies; your application supplies any model, content source or storage adapter it needs.
+
+## How it works
+
+```mermaid
+flowchart LR
+  H[Host policy and request] --> P[Planner]
+  P --> S[Session engine]
+  S <--> M[Optional model]
+  S --> D[Scoped operations]
+  S --> R[Advisory result]
+```
+
+The host chooses the instructional mode and authorizes operations. The planner selects a strategy and fixed prompts. When generation is requested, the session engine invokes the supplied model and validates operation requests before dispatch.
+
+## Capabilities
+
+- Guide learning, ungraded practice, recall and defense rehearsal.
+- Return fixed process guidance during locked assessments.
+- Retrieve exact lesson revisions and suggest practice through scoped adapters.
+- Recall narrative learner facts and propose revision-bound changes.
+- Use minimal feedback from committed host decisions.
+- Bound requests, context, tool attempts and local waiting.
+
+The host authenticates learners, owns data and decides academic outcomes. Preceptor does not award credit, execute submitted programs, store learner records or schedule reviews.
+
+## Get started
+
+Follow [Getting started](/docs/preceptor/getting-started) to install Preceptor and create your first plan.
+
+[Source](https://github.com/0xbuffdev/preceptor) · [Changelog](https://github.com/0xbuffdev/preceptor/blob/main/CHANGELOG.md) · [License](https://github.com/0xbuffdev/preceptor/blob/main/LICENSE)

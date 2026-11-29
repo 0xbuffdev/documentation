@@ -18,7 +18,7 @@ Declare `executionFact` on both the objective criterion and its observation.
 
 Exit status is a signed safe integer without a unit. Boolean properties are identified by criterion ID. Structured stream values are host-supplied JSON.
 
-This example uses a fixture in place of an isolated runner.
+This example checks captured standard output using a fixture instead of running a submitted program.
 
 ```js
 // assay-docs: runnable
@@ -76,7 +76,7 @@ A timeout or crash makes selected facts inconclusive. Truncation takes precedenc
 
 ## Observation ports
 
-Use `collectObservations` to request missing public objective or execution facts through a host-owned async port. Evaluation itself remains synchronous.
+Use `collectObservations` to fetch missing public objective or execution facts. An observation port is an asynchronous adapter that your application implements. It collects the requested facts; Assay validates them and seals the evidence. Evaluation itself remains synchronous.
 
 ```mermaid
 sequenceDiagram
@@ -171,7 +171,7 @@ if (result.outcome !== "pass") throw new Error("Expected pass");
 console.log(result.outcome);
 ```
 
-The request includes definition lineage, optional artifact scope, eligible public criterion IDs, kinds, applicable units/item types/selectors/assertion IDs, and capture limits. It excludes expected values, protected reference IDs, restricted criteria and commands.
+The request identifies the definition and optional artifact scope. It lists eligible public criterion IDs and kinds, their applicable units, item types, selectors or assertion IDs, and capture limits. It excludes expected values, protected reference IDs, restricted criteria and commands.
 
 The report echoes the definition and scope and supplies provenance: adapter and toolchain IDs and versions, run reference, captured byte counts and truncation flags. Combined stdout/stderr capture is limited to 65,536 bytes. Report observations must not carry their own origin. Selected facts require top-level termination. The collector adds the report's origin to new observations and seals the combined evidence. Existing observations remain unchanged.
 
@@ -183,7 +183,7 @@ The report echoes the definition and scope and supplies provenance: adapter and 
 | OBSERVATION_PORT_ERROR | Port threw or rejected |
 | OBSERVATION_CANCELLED | Host cancelled acquisition |
 
-Pass an optional `{ signal: controller.signal }` as the fourth argument. A valid pre-aborted call does not invoke the port; cancellation ignores late completion. The host must stop any actual running process. No default timeout or retry is applied.
+Pass an optional `{ signal: controller.signal }` as the fourth argument. If the signal is already aborted, a valid call does not invoke the port. Assay ignores any result that arrives after cancellation. Your application must stop running processes and supply its own timeout and retry behavior.
 
 ## Qualitative reviews
 

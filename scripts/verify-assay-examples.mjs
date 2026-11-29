@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const version = "0.0.1";
+const version = "0.0.2";
 const directory = "content/docs/assay";
 const temporary = await mkdtemp(join(tmpdir(), "assay-docs-"));
 const expected = new Map([

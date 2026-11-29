@@ -18,7 +18,7 @@ flowchart LR
   S --> R[Advisory result]
 ```
 
-Contracts define inert data. Validation checks shapes and resource limits. Policy is deterministic; the session layer owns per-run budgets and deadline. The dispatcher checks authorization before each call. Adapters belong to the consumer. Node's built-in crypto module computes summary digests.
+Contracts describe inert data, and validation checks its shape and resource limits. The policy layer selects a strategy deterministically. The session engine tracks budgets and the deadline for each run; the dispatcher checks authorization before invoking an adapter. Your application provides those adapters. Node's built-in crypto module computes summary digests.
 
 ## Data ownership
 
@@ -31,7 +31,7 @@ flowchart LR
   C --> R[Advisory result]
 ```
 
-Keep transcripts, narrative facts, academic records and review schedules separate. The host commits official decisions and owns persistence, consent, retention and deletion. The model receives bounded data and operation descriptors, never callable adapters or identity selectors.
+Keep transcripts, narrative facts, academic records and review schedules separate. The host commits official decisions and owns persistence, consent, retention and deletion. The model receives bounded data and descriptions of allowed operations. It cannot access callable adapters or identity selectors.
 
 ## Integration checklist
 

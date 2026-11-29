@@ -3,7 +3,7 @@ title: "Committed summaries"
 description: "Project authorized host decisions and read minimal academic feedback during instruction."
 ---
 
-Use a committed summary to give a tutor safe feedback from an academic decision already recorded by the host. The official decision remains in the host's system.
+A committed summary gives a tutor limited, authorized feedback from an academic decision your application has already recorded. The official decision remains in your application's records.
 
 ## Project an event
 
@@ -57,7 +57,7 @@ Expected output: `applied`.
 
 Corrections and revocations carry an explicit earlier superseded revision. Revoked events contain no feedback. Persist the projection and new receipt atomically; never overwrite an existing receipt. Pass undefined only for a genuinely unused event ID. If the reducer returns conflictingDecisionId, withhold the other decision in the same transaction. Resolve conflicts with a newer independently authorized full snapshot referencing the withheld revision or later.
 
-Receipt digests identify content and contain no historical feedback. They do not authenticate events or prove deletion.
+A receipt digest identifies content without storing historical feedback. It cannot authenticate an event or prove deletion.
 
 ## Read during instruction
 

@@ -30,7 +30,7 @@ Summary projection returns invalid_input or denied without a projection, or appl
 
 ## Session limits
 
-The effective limit is the minimum of the frozen library ceiling, host options and request limits. Values must be nonnegative safe integers. Zero can disable an operation or exhaust a budget before execution.
+For each limit, Preceptor uses the lowest of the library ceiling, the host's limit and the request's limit. Values must be nonnegative safe integers. Zero can disable an operation or exhaust its budget before execution.
 
 | Limit | Ceiling |
 | --- | ---: |

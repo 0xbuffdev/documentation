@@ -15,7 +15,8 @@ Definitions, references and evidence use separate schema-4 canonical domains.
 | Reference | assay:reference:v4 | referenceDigest | createReferenceRecord / verifyReferenceBundle |
 | Evidence | assay:evidence:v4 | evidenceDigest | createEvidenceBundle / verifyEvidenceBundle |
 
-The creators validate unsigned drafts and derive digests; `computeDefinitionDigest` computes a definition digest separately. Canonical JSON sorts object keys by UTF-16 code-unit order, preserves array order and absent optional fields, omits only the record's own digest and serializes negative zero as zero. Hash the UTF-8 bytes of the domain, one LF and compact JSON (no trailing LF) with SHA-256. The digest is lowercase hexadecimal prefixed by `sha256:`.
+The creation functions validate unsigned drafts and compute their digests. Use `computeDefinitionDigest` to compute a definition digest separately.
+ Canonical JSON sorts object keys by UTF-16 code-unit order, preserves array order and absent optional fields, omits only the record's own digest and serializes negative zero as zero. Hash the UTF-8 bytes of the domain, one LF and compact JSON (no trailing LF) with SHA-256. The digest is lowercase hexadecimal prefixed by `sha256:`.
 
 ```mermaid
 flowchart TD
@@ -27,7 +28,7 @@ flowchart TD
   F --> P[Public projection]
 ```
 
-The definition binds authored criteria and composition. Evidence binds lineage, observations and origin claims. A changed definition requires a new revision; corrected evidence requires a new bundle. Older schemas are rejected. See the [canonical vectors](https://github.com/0xbuffdev/assay/blob/v0.0.1/docs/integrity.md).
+The definition binds authored criteria and composition. Evidence binds lineage, observations and origin claims. A changed definition requires a new revision; corrected evidence requires a new bundle. Older schemas are rejected. See the [canonical vectors](https://github.com/0xbuffdev/assay/blob/v0.0.2/docs/integrity.md).
 
 ## Protected references
 
@@ -114,11 +115,11 @@ console.log(result.outcome, projected.value.outcome);
 
 Expected output in the trusted development terminal: `pass withheld`. Never expose the private outcome or protected reference to a submitting user.
 
-A supplied reference bundle must match the exact assessment ID, revision and revision digest. Each record must match its declared ID, kind, digest, numeric unit or set item type. Unknown, duplicate, malformed or substituted supplied references return invalid_reference before evidence comparison. A missing reference is inconclusive when needed. A hash of a low-entropy secret can be guessed; a digest is not encryption.
+A supplied reference bundle must match the exact assessment ID, revision and revision digest. Each record must match its declared ID, kind, digest, numeric unit or set item type. Unknown, duplicate, malformed or substituted supplied references return invalid_reference before evidence comparison. If a comparison needs a reference that is missing, its finding is inconclusive. A hash of a low-entropy secret can be guessed; a digest is not encryption.
 
 ## Public projection
 
-`projectPublicResult(definition, result)` checks definition integrity, exact lineage, finding correspondence and order, reason compatibility, aggregate and warning consistency. The projected record contains schemaVersion, outcome and public findings with only criterionId, outcome and reason.
+`projectPublicResult(definition, result)` checks the definition's integrity and verifies that the result belongs to that exact definition. It checks the findings and their order, verifies that each reason matches its outcome, and checks the aggregate and warnings for consistency. The projected record contains schemaVersion, outcome and public findings with only criterionId, outcome and reason.
 
 If any criterion is restricted, even an advisory one, the aggregate is always `withheld` and restricted findings are omitted. Rejection uses the opaque code `PUBLIC_PROJECTION_REJECTED`. The function does not receive evidence and cannot authenticate a purported result; use results produced in your trusted host and independently authorize the recipient.
 
@@ -141,4 +142,4 @@ Keep private expectations, definitions, evidence and full results away from subm
 
 Cap transport bytes before buffering; use `decodeSerializedRecord` before contract validation to reject duplicate keys and malformed JSON. Do not accept adversarial live Proxy objects as inert data. Escape captured text and review feedback before rendering. Rate-limit repeated submissions and avoid timing or secondary feedback channels that expose protected outcomes. If the existence of restricted checks is itself sensitive, use a host-defined fixed response envelope.
 
-Report vulnerabilities through the [security policy](https://github.com/0xbuffdev/assay/blob/v0.0.1/SECURITY.md).
+Report vulnerabilities through the [security policy](https://github.com/0xbuffdev/assay/blob/v0.0.2/SECURITY.md).

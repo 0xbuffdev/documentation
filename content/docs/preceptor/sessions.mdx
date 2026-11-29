@@ -7,7 +7,7 @@ Use `runInstruction(host, request, ports, options)` for advisory assistance. The
 
 ## Connect a model
 
-A ModelPort identifies its provider and model and implements asynchronous generate(input, signal). The input separates policy, untrusted learner text, history, tool results and optional committed summary context. It includes allowed operation descriptors and remaining limits. Keep credentials and execution functions inside the host.
+Implement a ModelPort to connect the session engine to a model. The port identifies its provider and model and implements asynchronous generate(input, signal). The input separates policy, untrusted learner text, history, tool results and optional committed summary context. It also describes allowed operations and remaining limits. Keep credentials and execution functions inside the host.
 
 This offline fixture demonstrates the adapter contract. It returns a constant response; replace the implementation with your own provider integration.
 
@@ -57,7 +57,7 @@ Reported token counts are informational. The host controls remote token limits, 
 
 ## Lesson and practice adapters
 
-SessionPorts.lesson(reference, maxBytes, signal) receives the exact host reference. Return an excerpt with matching documentRef and revision, text, actual UTF-8 bytes and completeness (complete or truncated). Alternatively return kind unavailable with reason not_found, denied, unavailable or transient. The host authenticates and reauthorizes the source; do not fall back to another revision.
+SessionPorts.lesson(reference, maxBytes, signal) receives the exact host reference. Return an excerpt with matching documentRef and revision, text, actual UTF-8 bytes and completeness (complete or truncated). Alternatively return kind unavailable with reason not_found, denied, unavailable or transient. Your application authenticates and reauthorizes access to the source. Do not fall back to another revision.
 
 Set `options.requiredLesson` to true when generation requires complete lesson context. For optional lessons the model can request lesson.read with empty arguments. SessionPorts.practice(request, signal) receives a topic and objective and returns suggestions or a typed unavailable response.
 
@@ -65,7 +65,7 @@ Set `options.requiredLesson` to true when generation requires complete lesson co
 
 The engine validates each request before dispatch and executes calls sequentially. Unknown, denied, invalid and duplicate calls consume an attempt. A valid call ID is reserved for the run even when its envelope is rejected. Only explicit transient model responses and idempotent lesson reads may be retried within the shared budgets. Practice and memory mutations are not retried automatically.
 
-Pass an AbortSignal to cancel a run. One monotonic deadline limits local waiting, including noncooperative asynchronous calls. Late results are discarded. Synchronous adapter code cannot be preempted; remote cancellation and mutation reconciliation remain host duties.
+Pass an AbortSignal to cancel a run. A single deadline measured against a monotonic clock limits how long Preceptor waits, even when an asynchronous adapter ignores cancellation. Preceptor discards late results. It cannot interrupt synchronous adapter code. Your application must cancel remote work and reconcile uncertain mutations.
 
 ## Handle results
 

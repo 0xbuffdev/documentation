@@ -3,7 +3,7 @@ title: "Narrative memory"
 description: "Integrate scoped facts, revision-bound proposals and host-owned deletion."
 ---
 
-Narrative facts describe preferences, struggles and observations. They do not represent grades or official progress. Bind the optional MemoryPort to one authenticated learner and consent epoch.
+Narrative facts describe a learner's preferences, difficulties and observations. They do not represent grades or official progress. Bind the optional MemoryPort to one authenticated learner and a specific consent epoch, so access is tied to that learner's current consent.
 
 ## Recall facts
 
@@ -86,11 +86,11 @@ Expected output: `completed`. The engine performs one recall and two model invoc
 | memory.remember | Kind and text; factId and expectedRevision for an update |
 | memory.forget | factId and expectedRevision |
 
-A remember request without a target creates a fact. Updates and forget target eligible model-owned revisions delivered during the current run. Learner-edited revisions take precedence. The model cannot assign the actor, durable operation ID, lineage or scope.
+A remember request without a target proposes a new fact. Update and forget requests can target only eligible model-owned revisions delivered during the current run. Learner-edited revisions take precedence. The model cannot assign the actor, durable operation ID, lineage or scope.
 
 The host atomically checks scope, consent, expected revision and idempotency before admitting a proposal. Return applied with operationId, factId and revision, or declined with reason conflict, denied, revoked, suppressed or unavailable. Identical operation replay returns its prior receipt; conflicting payloads cannot reuse an identity. Invocation sessionId and attempt are run-local correlation coordinates.
 
-The engine removes superseded facts from later model context when a newer revision or applied mutation is observed. Already charged usage is retained.
+When the engine receives a newer revision or an applied mutation, it removes the superseded facts from subsequent model context. Usage already charged remains part of the session totals.
 
 ## Deletion and consent
 

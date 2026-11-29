@@ -3,7 +3,7 @@ title: "Introduction"
 description: "Preceptor selects teaching strategies and coordinates optional model assistance for tutors and learning applications."
 ---
 
-Preceptor is an instructional engine for tutors and learning applications. It chooses teaching strategies, controls access to lesson material and learner context, and coordinates optional model assistance.
+Preceptor is an instructional engine for tutors and learning applications. Use it to plan how to guide a learner through a lesson, give hints during practice or coach recall. It chooses a teaching strategy and can coordinate a language model's access to lesson material and learner context within the permissions your application grants.
 
 The planner runs offline without a language model. Preceptor has no runtime dependencies; your application supplies any model, content source or storage adapter it needs.
 
@@ -18,7 +18,7 @@ flowchart LR
   S --> R[Advisory result]
 ```
 
-The host chooses the instructional mode and authorizes operations. The planner selects a strategy and fixed prompts. When generation is requested, the session engine invokes the supplied model and validates operation requests before dispatch.
+Your application chooses the instructional mode and authorizes operations. The planner selects a teaching strategy and fixed prompts. When you request generated guidance, the session engine calls your model adapter and validates the model's operation requests before invoking the corresponding adapters.
 
 ## Capabilities
 

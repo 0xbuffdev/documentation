@@ -3,7 +3,7 @@ title: "Getting started"
 description: "Install Assay and evaluate your first result."
 ---
 
-This guide takes you from installation to a working text comparison.
+Install Assay and check whether an observed text value matches an expected value. The example runs locally without an execution runner.
 
 ## Installation
 
@@ -96,9 +96,9 @@ Change the observation's value to `"error"` to get `fail`, or remove the observa
 
 ## What happened
 
-1. `createAssessmentDefinition` validates the criterion and seals the definition.
-2. `createEvidenceBundle` binds the observation to that definition.
-3. `evaluate` verifies the records, compares the values and combines the required findings.
+1. `createAssessmentDefinition` validates the criterion and composition, then computes the definition's content digest.
+2. `createEvidenceBundle` binds the observation to that exact definition and computes the evidence digest.
+3. `evaluate` verifies the records, compares the observed and expected values, and combines the required findings. In this example, the single required criterion determines the outcome.
 
 Keep the full evaluation result private. Use [public projection](/docs/assay/integrity#public-projection) and authorize disclosure before returning findings to users.
 

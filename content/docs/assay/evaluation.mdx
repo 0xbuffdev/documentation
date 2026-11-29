@@ -34,7 +34,7 @@ Every criterion declares an ID, kind, mode, visibility and parameters. Required 
 | manual_evidence | manual | review: required |
 | qualitative_review | qualitative_review | reviewPolicyId, reviewPolicyVersion |
 
-The first seven kinds compare a literal or content-bound reference expectation. The remaining kinds produce unresolved findings.
+The first seven kinds compare an observed value with a literal expectation or an expectation stored in a content-bound reference. The remaining kinds produce unresolved findings.
 
 ### Text
 
@@ -42,7 +42,7 @@ Exact comparison uses UTF-16 code-unit equality. Normalized text applies the dec
 
 ### Numbers
 
-Tolerance is inclusive: the absolute difference must not exceed the greater of the absolute tolerance and the relative tolerance multiplied by the magnitude of the expected value.
+Tolerance is inclusive. Calculate the allowed difference as the larger of the absolute tolerance and the relative tolerance multiplied by the absolute expected value. The observation passes when its absolute difference from the expected value is at or below that bound.
 
 ```ts
 parameters: {
@@ -131,7 +131,7 @@ Boolean equality is strict. JSON equality ignores object key order but preserves
 
 ## Composition
 
-Every required criterion belongs exactly once to a nonempty tree under the policy `composed-required-v1`. Use an `all` group for conjunction and an `any` group for alternatives.
+Under the `composed-required-v1` policy, each required criterion appears exactly once in a nonempty tree. An `all` group requires all its children to pass; an `any` group passes if any child passes.
 
 ```ts
 composition: {
@@ -184,6 +184,6 @@ An artifact-scoped bundle requires an origin on each observation. Artifact origi
 
 ## Outcomes
 
-Complete results return pass, fail, inconclusive or evaluation_error, with one finding per criterion. Invalid inputs return only diagnostics, as invalid_definition, invalid_reference or invalid_evidence. Advisory warnings do not change the aggregate.
+A complete result has one finding per criterion and an outcome of pass, fail, inconclusive or evaluation_error. Invalid inputs return diagnostics with an outcome of invalid_definition, invalid_reference or invalid_evidence; they have no findings. Advisory warnings do not change the aggregate.
 
 Keep full results private and use [public projection](/docs/assay/integrity#public-projection) for authorized disclosure. See [contracts and errors](/docs/assay/contracts) for exact records, codes and resource limits.

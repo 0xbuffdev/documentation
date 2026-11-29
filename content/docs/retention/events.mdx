@@ -49,10 +49,10 @@ The validator accepts plain inert JSON data with closed schemas. It copies recor
 
 A scope may contain at most 20,000 raw entries, 10,000 distinct events and 1,000 distinct concepts. The aggregate limit of four million UTF-16 code units counts string values in raw entries, including duplicates and nested replacement evidence. Closed event shapes bound nesting depth.
 
-Canonical duplicates collapse to their first occurrence, independent of object key order. Different content under one event ID or different IDs sharing a sequence produce a typed failure. No chronological order is implied by the returned array.
+Events with identical canonical content collapse to their first occurrence, regardless of object key order. Reusing an event ID for different content, or assigning the same sequence to different event IDs, returns a typed failure. The returned array is not necessarily in chronological order.
 
 Validation does not resolve credit targets or correction chains, apply deletion controls or handle future events. [Replay](/docs/retention/replay) checks credited decision target integrity, resolves chains and deletion semantics, and handles future events. Missing deletion targets remain valid tombstones.
 
-Neither validation nor reconciliation authenticates evidence or proves history completeness. The host supplies complete relevant history and owns evidence admission, durable sequencing, authorization, storage and physical erasure. Bound serialized inputs before materializing them; the validator is not a sandbox for proxies or hostile JavaScript.
+Your application must authenticate evidence and supply the complete relevant history. Validation and reconciliation cannot establish either of those properties. The application also owns evidence admission, durable sequencing, authorization, storage and physical erasure. Bound serialized inputs before materializing them; the validator is not a sandbox for proxies or hostile JavaScript.
 
 For error codes and numeric bounds, see [contracts](/docs/retention/contracts).

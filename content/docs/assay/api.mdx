@@ -45,7 +45,7 @@ These functions check closed record shapes and resource limits. Structural parsi
 | `parseEvaluationResult(input)` | EvaluationResult |
 | `decodeSerializedRecord(input)` | Bounded immutable JSON object; duplicate keys rejected |
 
-The first five return ValidationResult of their corresponding type. The decoder returns SerializedRecordResult.
+The five parsing functions return ValidationResult of their corresponding type. The decoder returns SerializedRecordResult.
 
 ## Observation collection
 
@@ -60,7 +60,6 @@ The first five return ValidationResult of their corresponding type. The decoder 
 | CONTRACT_LIMITS | Frozen object containing the bounds listed in [limits](/docs/assay/contracts#resource-limits). |
 
 ## Return wrappers
-
 
 ```ts
 type ValidationResult<T> =
@@ -91,4 +90,4 @@ The installed declarations are the exact type reference. The following groups co
 | Projection | PublicCriterionFinding, PublicProjectionResponse, PublicReason, PublicTechnicalOutcome, PublicTechnicalResult |
 | Validation | DiagnosticCode, EvidenceCoverage, SerializedRecordResult, ValidationDiagnostic, ValidationDomain, ValidationResult |
 
-See the [public entry point](https://github.com/0xbuffdev/assay/blob/v0.0.1/src/index.ts) and [record reference](/docs/assay/contracts) for exact shapes.
+See the [public entry point](https://github.com/0xbuffdev/assay/blob/v0.0.2/src/index.ts) and [record reference](/docs/assay/contracts) for exact shapes.

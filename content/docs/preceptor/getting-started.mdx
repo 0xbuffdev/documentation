@@ -3,6 +3,8 @@ title: "Getting started"
 description: "Install Preceptor and create your first instructional plan."
 ---
 
+Install Preceptor and ask the planner to choose a teaching strategy. You do not need a language model to run this example.
+
 ## Installation
 
 Preceptor requires Node.js 24 or later and ECMAScript modules (ESM). TypeScript declarations are included.
@@ -60,7 +62,7 @@ Expected output:
 Predict what happens next and explain the reasoning behind your prediction.
 ```
 
-The host supplies the mode and empty grants, consent and installed operation lists. `planInstruction` validates the inputs, selects the question strategy and returns a fixed prompt. No capability is granted. Change the intent to `hint` for a different prompt.
+The host supplies the instructional mode. In this example, its grants, consent and installed operation lists are empty, so no capability is available. `planInstruction` validates the inputs, selects the question strategy and returns a fixed prompt. Change the intent to `hint` for a different prompt.
 
 Use `runInstruction` when you need generated advice or contextual operations. A generation request without a model reports `model_unavailable`, except when locked assessment guidance applies.
 

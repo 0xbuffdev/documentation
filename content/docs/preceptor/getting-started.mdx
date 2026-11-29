@@ -1,0 +1,65 @@
+---
+title: "Getting started"
+description: "Install Preceptor and create your first instructional plan."
+---
+
+## Installation
+
+Preceptor requires Node.js 24 or later and ECMAScript modules (ESM). TypeScript declarations are included.
+
+```sh tab="npm" tab-group="package-manager"
+npm install @0xbuff/preceptor
+```
+
+```sh tab="pnpm"
+pnpm add @0xbuff/preceptor
+```
+
+```sh tab="yarn"
+yarn add @0xbuff/preceptor
+```
+
+## Quick start
+
+Save this example as `instruction.mjs`. It needs no API key, network connection or lesson adapter.
+
+```js
+// preceptor-docs: runnable
+import { POLICY_REVISION, planInstruction } from "@0xbuff/preceptor";
+
+const host = {
+  policyRevision: POLICY_REVISION,
+  sessionId: "example",
+  mode: "guided_learning",
+  grants: [],
+  consent: [],
+  installed: [],
+};
+
+const result = planInstruction(host, { assistance: "plan", intent: "question" });
+if (result.status !== "completed" || result.strategy !== "question")
+  throw new Error("Expected an offline question plan");
+console.log(result.nextActions[0]?.text);
+```
+
+```sh
+node instruction.mjs
+```
+
+Expected output:
+
+```text
+Predict what happens next and explain the reasoning behind your prediction.
+```
+
+The host supplies the mode and empty grants, consent and installed operation lists. `planInstruction` validates the inputs, selects the question strategy and returns a fixed prompt. No capability is granted. Change the intent to `hint` for a different prompt.
+
+Use `runInstruction` when you need generated advice or contextual operations. A generation request without a model reports `model_unavailable`, except when locked assessment guidance applies.
+
+## Next steps
+
+- [Instructional policy](/docs/preceptor/policy): select modes and authorize operations.
+- [Sessions](/docs/preceptor/sessions): connect model, lesson and practice adapters.
+- [Narrative memory](/docs/preceptor/memory): recall scoped facts.
+- [Committed summaries](/docs/preceptor/summaries): use feedback from host decisions.
+- [API reference](/docs/preceptor/api): look up exported functions and types.

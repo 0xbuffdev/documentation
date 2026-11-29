@@ -3,6 +3,7 @@
   "description": "Guides, examples, and API references for 0xBUFF tools.",
   "pages": [
     "assay",
+    "preceptor",
     "throughline",
     "..."
   ]

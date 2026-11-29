@@ -1,0 +1,16 @@
+{
+  "title": "Preceptor",
+  "description": "Plan instruction and coordinate scoped, model-assisted tutoring.",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "policy",
+    "sessions",
+    "memory",
+    "summaries",
+    "architecture",
+    "api",
+    "contracts"
+  ]
+}

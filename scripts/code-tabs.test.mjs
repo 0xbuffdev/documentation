@@ -6,6 +6,7 @@ import test from "node:test";
 const root = "content/docs";
 const expected = new Map([
   ["assay/getting-started.mdx", ["@0xbuff/assay"]],
+  ["preceptor/getting-started.mdx", ["@0xbuff/preceptor"]],
   ["throughline/getting-started.mdx", ["@0xbuff/throughline@0.0.2", "react@^19 react-dom@^19"]],
   ["throughline/index.mdx", ["@0xbuff/throughline@0.0.2"]],
   ["throughline/compatibility.mdx", ["@0xbuff/throughline@0.0.2", "react@^19 react-dom@^19"]],

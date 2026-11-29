@@ -1,0 +1,36 @@
+---
+title: "API reference"
+description: "Look up public functions, constants and types."
+---
+
+Import from `@0xbuff/preceptor`. The package root is the supported entry point. Installed TypeScript declarations give the exact signatures.
+
+## Functions
+
+| Function | Return | Behavior |
+| --- | --- | --- |
+| planInstruction(host, request) | PlanningResult | Validate input and choose a fixed instructional plan. |
+| runInstruction(host, request, ports?, options?) | Promise of SessionResult | Validate, plan and coordinate optional scoped operations and model assistance. |
+| projectCommittedSummary(authorization, previous, event, knownEvent?) | SummaryProjectionResult | Project an authorized committed event against prior state and receipt. |
+
+Planning and projection are synchronous. The session runner is asynchronous even without a model. Check status before accessing variant-specific fields.
+
+## Constants
+
+| Export | Value |
+| --- | --- |
+| POLICY_REVISION | preceptor-policy-v1 |
+| SUMMARY_SCHEMA_VERSION | preceptor-summary-v1 |
+| SESSION_LIMITS | Frozen ceilings listed in [contracts](/docs/preceptor/contracts#session-limits). |
+
+## Public types
+
+| Area | Types |
+| --- | --- |
+| Policy | Capability, CapabilityDenial, HostPolicy, InstructionIntent, InstructionMode, InstructionPlan, InstructionRequest, LessonReference, PlanningResult, TeachingStrategy |
+| Sessions | HistoryMessage, ModelIdentity, ReportedUsage, SessionFailure, SessionLimits, SessionOptions, SessionProvenance, SessionRequest, SessionResult, SessionUsage, ToolOutcome, ToolReason |
+| Ports and tools | LessonResponse, ModelInput, ModelPort, ModelResponse, PracticeRequest, PracticeResponse, SessionPorts, ToolContext, ToolDescriptor, ToolRequest |
+| Memory | MemoryFact, MemoryForgetRequest, MemoryInvocation, MemoryKind, MemoryMutationResponse, MemoryProposal, MemoryRecallQuery, MemoryRecallRequest, MemoryRecallResponse, MemoryRememberRequest, MemoryLifecyclePort, MemoryPort |
+| Summaries | ActiveSummary, CommittedSummaryEvent, SummaryAuthorization, SummaryContext, SummaryLineage, SummaryProjection, SummaryProjectionResult, SummaryReadAuthorization, SummaryReadResponse, SummaryReceipt, SummaryReference, SummaryReadPort |
+
+See the [v0.0.2 public entry point](https://github.com/0xbuffdev/preceptor/blob/v0.0.2/src/index.ts) for the export list and [contracts](/docs/preceptor/contracts) for result variants and bounds.

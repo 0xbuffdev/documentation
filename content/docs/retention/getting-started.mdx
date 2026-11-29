@@ -1,0 +1,88 @@
+---
+title: "Getting started"
+description: "Install Retention and calculate your first due review."
+---
+
+## Installation
+
+Retention requires Node.js 24 or later and ECMAScript modules (ESM). TypeScript declarations are included. Browser applications can use the ESM entry in an ES2022-compatible environment with a bundler or import map.
+
+```sh tab="npm" tab-group="package-manager"
+npm install @0xbuff/retention
+```
+
+```sh tab="pnpm"
+pnpm add @0xbuff/retention
+```
+
+```sh tab="yarn"
+yarn add @0xbuff/retention
+```
+
+Pin a tested package version for deployments.
+
+## Quick start
+
+Save this example as `review.mjs`. It describes a successful retrieval at Unix time zero, then evaluates the schedule one day later. The intervals are example policy values; choose your own for your application.
+
+```js
+// retention-docs: runnable
+import { rebuildReview, scheduleDue } from "@0xbuff/retention";
+
+const day = 86_400_000;
+const policy = {
+  schemaVersion: 1,
+  algorithmVersion: "1",
+  policyId: "deck",
+  policyVersion: "v1",
+  scheduling: {
+    intervalsDays: [1, 3, 7],
+    retryDays: 1,
+    maintenanceDays: 30,
+    supportAfterMisses: 2,
+    longProbeAction: "restart",
+    dateArithmetic: "elapsed_milliseconds",
+  },
+};
+
+const event = {
+  schemaVersion: 1,
+  kind: "practice_observation",
+  scopeId: "deck",
+  conceptId: "binary-search",
+  eventId: "review-1",
+  sequence: 0,
+  atMs: 0,
+  sessionId: "session-1",
+  outcome: "pass",
+};
+
+function value(result) {
+  if (!result.ok) throw new Error(JSON.stringify(result.errors));
+  return result.value;
+}
+
+const review = value(rebuildReview(policy, "deck", [event], day));
+const due = value(scheduleDue(policy, "deck", review, day));
+console.log(due[0].conceptId, due[0].dueAtMs, due[0].recommendationKind);
+```
+
+```sh
+node review.mjs
+```
+
+Expected output:
+
+```text
+binary-search 86400000 ordinary
+```
+
+The first pass schedules the concept using the first interval, one elapsed day. At that instant it enters the due queue. Both operations use the supplied clock. No database or eligibility policy is needed.
+
+## Next steps
+
+- [Policies](/docs/retention/policies): choose intervals and time arithmetic.
+- [Practice scheduling](/docs/retention/scheduling): understand schedule transitions.
+- [Events](/docs/retention/events): record observations and controls.
+- [Candidate readiness](/docs/retention/readiness): use independently admitted evidence.
+- [API reference](/docs/retention/api): find operations and types.

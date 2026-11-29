@@ -12,6 +12,11 @@ const workflows = {
 		description: "The host binds guided learning, a lesson revision and permission to read it. The learner requests a hint. Preceptor selects a strategy and calls the optional model. The model requests lesson.read; the dispatcher authorizes the call and the host adapter returns revision r1. The model receives the excerpt and returns advisory guidance.",
 		caption: "The model requests operations, Preceptor checks them, and the host owns authority and lesson access.",
 	},
+	"/docs/retention": {
+		title: "From retrieval practice to the next review",
+		description: "A host supplies an example policy with intervals of one, three and seven elapsed days, an eligibility policy requiring two qualifying successes in two sessions at least one day apart, and a clock at day eleven. Binary search passes practice at day zero and again at half a day. The early pass keeps the due date at day one. Host-admitted credited passes at days one and four move the due dates to days four and eleven. Reconciliation feeds all four passes into practice scheduling, and only the two credited passes into candidate readiness. At day eleven the due queue contains a delayed retrieval recommendation; the two credited sessions span three days and meet the advisory candidate thresholds.",
+		caption: "Example intervals: 1, 3, 7 days. An early pass keeps its due date; due passes advance the schedule. Only host-admitted credited evidence counts toward candidate readiness.",
+	},
 } as const;
 
 type Product = keyof typeof workflows;
@@ -200,6 +205,89 @@ function PreceptorArt({ marker }: { marker: string }) {
 	);
 }
 
+function RetentionArt({ marker }: { marker: string }) {
+	return (
+		<>
+			<Panel x={22} y={24} w={250} h={162}>
+				<Label x={14} y={19}>01 / HOST POLICY + CLOCK</Label>
+				<Heading x={14} y={39}>Binary search review</Heading>
+				<Row x={14} y={49} w={222}>intervals: 1 / 3 / 7 days</Row>
+				<Row x={14} y={77} w={222}>clock: day 11</Row>
+				<Row x={14} y={105} w={222}>eligible: 2 passes / 2 sessions</Row>
+				<Row x={14} y={133} w={222}>min. span: 1 day</Row>
+				<Pin x={125} y={162} />
+			</Panel>
+			<Panel x={328} y={24} w={250} h={162}>
+				<Label x={14} y={19}>02 / HOST HISTORY</Label>
+				<Heading x={14} y={39}>Four successful recalls</Heading>
+				<Row x={14} y={49} w={222}>day 0   · practice pass</Row>
+				<Row x={14} y={77} w={222}>day 0.5 · early practice</Row>
+				<Row x={14} y={105} w={222}>day 1   · credited pass A</Row>
+				<Row x={14} y={133} w={222}>day 4   · credited pass B</Row>
+				<Pin x={125} y={162} />
+			</Panel>
+			<Trace d="M147 190 V203 H230 V218" step={0} marker={marker} />
+			<Trace d="M453 190 V203 H370 V218" step={0} marker={marker} />
+			<Panel x={22} y={220} w={556} h={276} engine>
+				<Label x={14} y={19}>03 / RETENTION</Label>
+				<Heading x={14} y={39}>Replay the review history</Heading>
+				<Pin x={208} y={0} />
+				<Pin x={348} y={0} />
+				<path d="M208 3 V8 H540 V47 M348 3 V8" className="docs-art-rail" />
+				<rect x="14" y="47" width="528" height="32" className="docs-art-row" />
+				<Value x={26} y={67}>Validate + reconcile controls + order observations</Value>
+				<Trace d="M278 79 V89 H165 V98" step={1} marker={marker} />
+				<Trace d="M278 79 V89 H439 V98" step={1} marker={marker} />
+				<Panel x={14} y={100} w={302} h={156}>
+					<Label x={12} y={19}>PRACTICE / ALL 4 PASSES</Label>
+					<Heading x={12} y={39}>Next due date</Heading>
+					<Label x={35} y={54}>OBSERVED</Label>
+					<Label x={130} y={54}>STAGE</Label>
+					<Label x={216} y={54}>DUE</Label>
+					<path d="M19 68 V139" className="docs-art-bus" />
+					<Trace d="M19 68 V89" step={2} marker={marker} />
+					<Trace d="M19 91 V112" step={3} marker={marker} />
+					<Trace d="M19 114 V135" step={4} marker={marker} />
+					<circle cx="19" cy="68" r="3" className="docs-art-pin" />
+					<circle cx="19" cy="91" r="3" className="docs-art-pin" />
+					<circle cx="19" cy="114" r="3" className="docs-art-pin" />
+					<circle cx="19" cy="137" r="3" className="docs-art-pin" />
+					<Value x={35} y={72}>day 0</Value><Value x={130} y={72}>0</Value><Value x={216} y={72}>day 1</Value>
+					<Value x={35} y={95}>day 0.5</Value><Value x={130} y={95}>0 (early)</Value><Value x={216} y={95}>day 1</Value>
+					<Value x={35} y={118}>day 1</Value><Value x={130} y={118}>1</Value><Value x={216} y={118}>day 4</Value>
+					<rect x="29" y="125" width="260" height="23" className="docs-art-composition" />
+					<Value x={35} y={141}>day 4</Value><Value x={130} y={141}>2</Value><Value x={216} y={141} accent>day 11</Value>
+				</Panel>
+				<Panel x={336} y={100} w={206} h={156}>
+					<Label x={12} y={19}>ELIGIBILITY / CREDITED ONLY</Label>
+					<Heading x={12} y={39}>Qualifying streak</Heading>
+					<Row x={12} y={49} w={182}>day 1 · session A</Row>
+					<Trace d="M103 71 V80" step={3} marker={marker} />
+					<Row x={12} y={81} w={182}>day 4 · session B</Row>
+					<Value x={12} y={119}>2 passes / 2 sessions</Value>
+					<Value x={12} y={138} accent>span: 3 days</Value>
+				</Panel>
+				<Trace d="M165 260 V272" step={5} marker={marker} />
+				<Trace d="M439 260 V272" step={5} marker={marker} />
+				<Pin x={165} y={276} />
+				<Pin x={439} y={276} />
+			</Panel>
+			<Trace d="M187 500 V516 H173 V532" step={6} marker={marker} />
+			<Trace d="M461 500 V516 H462 V532" step={6} marker={marker} />
+			<Panel x={22} y={534} w={302} h={78}>
+				<Label x={14} y={19}>04 / DUE QUEUE AT DAY 11</Label>
+				<Heading x={14} y={41}>Review binary search</Heading>
+				<Value x={14} y={61} accent>delayed_retrieval · due now</Value>
+			</Panel>
+			<Panel x={346} y={534} w={232} h={78}>
+				<Label x={14} y={19}>05 / ADVISORY READINESS</Label>
+				<Heading x={14} y={41}>candidate_ready</Heading>
+				<Value x={14} y={61}>No credit or mastery award</Value>
+			</Panel>
+		</>
+	);
+}
+
 export function IntroductionArt({ url }: { url: string }) {
 	const product = url.replace(/\/$/, "") as Product;
 	const workflow = workflows[product];
@@ -218,13 +306,15 @@ export function IntroductionArt({ url }: { url: string }) {
 				</button>
 			</div>
 			<div className="docs-art-viewport" tabIndex={0} role="region" aria-label="Workflow illustration, scroll horizontally if needed">
-				<svg viewBox="0 0 600 562" aria-hidden="true" focusable="false">
+				<svg viewBox={product === "/docs/retention" ? "0 0 600 628" : "0 0 600 562"} aria-hidden="true" focusable="false">
 					<defs>
 						<marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
 							<path d="M0 0 L8 4 L0 8 Z" className="docs-art-arrow" />
 						</marker>
 					</defs>
-					{product === "/docs/assay" ? <AssayArt marker={marker} /> : <PreceptorArt marker={marker} />}
+					{product === "/docs/assay" && <AssayArt marker={marker} />}
+					{product === "/docs/preceptor" && <PreceptorArt marker={marker} />}
+					{product === "/docs/retention" && <RetentionArt marker={marker} />}
 				</svg>
 			</div>
 			<p className="sr-only" id={descriptionId}>{workflow.description}</p>

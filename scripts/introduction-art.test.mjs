@@ -11,8 +11,8 @@ const [art, route, css, actions, meta, overview] = await Promise.all([
   "content/docs/throughline/index.mdx",
 ].map((path) => readFile(path, "utf8")));
 
-test("conceptual art is limited to Assay and Preceptor introductions, after page actions", () => {
-  assert.deepEqual([...art.matchAll(/^\s+"(\/docs\/[^"]+)": \{/gm)].map((match) => match[1]), ["/docs/assay", "/docs/preceptor"]);
+test("conceptual art is limited to Assay, Preceptor and Retention introductions, after page actions", () => {
+  assert.deepEqual([...art.matchAll(/^\s+"(\/docs\/[^"]+)": \{/gm)].map((match) => match[1]), ["/docs/assay", "/docs/preceptor", "/docs/retention"]);
   assert.match(art, /if \(!workflow\) return null/);
   assert.match(route, /<ViewOptions[^\n]*\/>\s*<\/div>\s*<IntroductionArt url=\{url\} \/>\s*<DocsBody/);
   assert.match(overview, /<ThroughlineDemo id="checkout" \/>/);
@@ -43,4 +43,14 @@ test("Throughline has no product icon and Cursor is absent from page actions", (
   for (const label of ["Open in GitHub", "View as Markdown", "Open in ChatGPT", "Open in Claude"]) {
     assert.ok(actions.includes(label));
   }
+});
+
+test("Retention art shows concrete review transitions and separates credited readiness", () => {
+  assert.match(art, /product === "\/docs\/retention" && <RetentionArt marker=\{marker\} \/>/);
+  const retention = art.slice(art.indexOf("function RetentionArt"), art.indexOf("export function IntroductionArt"));
+  for (const text of ["intervals: 1 / 3 / 7 days", "clock: day 11", "day 0.5", "0 (early)", "PRACTICE / ALL 4 PASSES", "ELIGIBILITY / CREDITED ONLY", "span: 3 days", "delayed_retrieval · due now", "candidate_ready", "No credit or mastery award"]) {
+    assert.ok(retention.includes(text), text);
+  }
+  assert.match(retention, /<Trace[^\n]*step=\{6\}/);
+  assert.doesNotMatch(retention, /\brx=/);
 });

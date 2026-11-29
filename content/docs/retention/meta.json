@@ -1,0 +1,19 @@
+{
+  "title": "Retention",
+  "description": "Schedule reviews and evaluate advisory readiness from learning observations.",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "policies",
+    "scheduling",
+    "events",
+    "replay",
+    "readiness",
+    "priority",
+    "integration",
+    "architecture",
+    "api",
+    "contracts"
+  ]
+}

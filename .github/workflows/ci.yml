@@ -42,6 +42,9 @@ jobs:
       - name: Verify Preceptor documentation examples against the public release
         run: node scripts/verify-preceptor-examples.mjs
 
+      - name: Verify Retention documentation examples against the public release
+        run: node scripts/verify-retention-examples.mjs
+
       - name: Build
         run: pnpm build
 

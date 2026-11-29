@@ -12,6 +12,7 @@ import type { TOCItemType } from "fumadocs-core/toc";
 import { LLMCopyButton, ViewOptions } from "../../components/ai/page-actions";
 import { getMDXComponents } from "../../components/mdx";
 import { CompanyNavigation } from "../../components/company-navigation";
+import { IntroductionArt } from "../../components/introduction-art";
 import { baseOptions } from "../../lib/layout.shared";
 import { createPageMeta } from "../../lib/meta";
 import { createRelativeLink } from "../../lib/relative-link";
@@ -105,6 +106,7 @@ function Content({
 				<LLMCopyButton markdownUrl={markdownUrl} />
 				<ViewOptions markdownUrl={markdownUrl} githubUrl={githubUrl} />
 			</div>
+			<IntroductionArt url={url} />
 			<DocsBody className="max-w-3xl">
 				<Mdx
 					components={getMDXComponents({

@@ -2,7 +2,6 @@
   "title": "Throughline",
   "description": "Create and play step-by-step visualizations of how values and systems change.",
   "root": true,
-  "icon": "Play",
   "pages": [
     "index",
     "getting-started",
